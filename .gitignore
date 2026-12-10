@@ -1,0 +1,12 @@
+# PHPUnit run artefacts (9.x writes .phpunit.result.cache, 10/11 write .phpunit.cache/)
+.phpunit.result.cache
+.phpunit.cache/
+
+# Dependencies, if someone installs inside the plugin directory
+/vendor/
+/composer.lock
+
+# Editors and OS noise
+.DS_Store
+.idea/
+.vscode/
