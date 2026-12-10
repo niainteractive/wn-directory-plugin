@@ -31,7 +31,15 @@ class DirectoryEntry extends ComponentBase
         $entry = Entry::published()->where('slug', $slug)->first();
 
         if (!$entry) {
-            abort(404);
+            /*
+             * run('404') is the only path that renders the theme's /404 page, sets the 404
+             * status and writes the RequestLog entry. Throwing abort(404) here bypasses all
+             * three: System\Classes\ErrorHandler::handleCustomError() renders the theme's
+             * /error page instead, and returns null when app.debug is on, so a mistyped URL
+             * shows a stack trace. runComponents() returns whatever onRun() returns, so the
+             * response passes straight through to the CMS.
+             */
+            return $this->controller->run('404');
         }
 
         $this->page['pageTitle']    = $entry->name;

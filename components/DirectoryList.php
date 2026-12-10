@@ -53,11 +53,15 @@ class DirectoryList extends ComponentBase
 
         if ($slug !== '') {
             $category = Category::where('slug', $slug)->first();
-            $this->page['category'] = $category;
 
             if (!$category) {
-                abort(404);
+                // See DirectoryEntry: run('404') renders the theme 404 page and logs the hit;
+                // abort(404) reaches ErrorHandler::handleCustomError() instead, which renders
+                // the theme's /error page - or a stack trace when debug is on.
+                return $this->controller->run('404');
             }
+
+            $this->page['category'] = $category;
 
             $ids = [$category->id];
 
