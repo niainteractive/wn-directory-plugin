@@ -2,14 +2,7 @@
     "name": "niainteractive/wn-directory-plugin",
     "type": "winter-plugin",
     "description": "A reusable directory plugin for Winter CMS: nested categories, tagged entries, and directed relations between entries.",
-    "keywords": [
-        "winter",
-        "wintercms",
-        "directory",
-        "catalog",
-        "categories",
-        "relations"
-    ],
+    "keywords": ["winter", "wintercms", "directory", "catalog", "categories", "relations"],
     "license": "GPL-3.0-or-later",
     "authors": [
         {
@@ -22,8 +15,5 @@
     },
     "extra": {
         "installer-name": "directory"
-    },
-    "require-dev": {
-        "phpunit/phpunit": "^9.5"
     }
 }

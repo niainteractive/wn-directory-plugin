@@ -47,7 +47,32 @@ class Category extends Model
             $this->slug = Str::slug($this->slug);
         }
 
+        $this->guardSlug();
         $this->guardParent();
+    }
+
+    /**
+     * `categories.slug` carries a unique index, so a second category with the
+     * same name reaches the INSERT and dies on SQLSTATE[23000] — a generic error
+     * page the editor cannot act on. Entry has the same check for the same reason.
+     */
+    protected function guardSlug()
+    {
+        if (!$this->slug) {
+            return;
+        }
+
+        $clash = static::where('slug', $this->slug)
+            ->when($this->id, function ($query) {
+                $query->where('id', '!=', $this->id);
+            })
+            ->first();
+
+        if ($clash) {
+            throw new ValidationException([
+                'slug' => 'That slug is already used by another category.',
+            ]);
+        }
     }
 
     /**

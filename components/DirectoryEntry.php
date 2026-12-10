@@ -31,9 +31,7 @@ class DirectoryEntry extends ComponentBase
         $entry = Entry::published()->where('slug', $slug)->first();
 
         if (!$entry) {
-            $this->page['entry'] = null;
-            $this->page['pageTitle'] = 'Not found';
-            return;
+            abort(404);
         }
 
         $this->page['pageTitle']    = $entry->name;

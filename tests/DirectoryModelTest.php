@@ -132,7 +132,7 @@ class DirectoryModelTest extends PluginTestCase
         }
     }
 
-    public function testRestoringTheDeletedEntryFreesTheNameForItself()
+    public function testRestoredEntryKeepsItsSlugWhenRenamed()
     {
         $entry = $this->makeEntry('Gmail');
         $entry->delete();
@@ -151,6 +151,14 @@ class DirectoryModelTest extends PluginTestCase
         $category = $this->makeCategory('Email and Office');
 
         $this->assertSame('email-and-office', $category->slug);
+    }
+
+    public function testDuplicateCategorySlugIsRejected()
+    {
+        $this->makeCategory('Email and Office');
+
+        $this->expectException(ValidationException::class);
+        $this->makeCategory('Email and Office');
     }
 
     public function testCategoryWithBlankNameIsRejected()

@@ -56,18 +56,18 @@ class DirectoryList extends ComponentBase
             $this->page['category'] = $category;
 
             if (!$category) {
-                $query->whereRaw('1 = 0');
-            } else {
-                $ids = [$category->id];
-
-                if ($this->property('includeChildren')) {
-                    $ids = array_merge($ids, $category->descendantIds());
-                }
-
-                $query->whereHas('categories', function ($relation) use ($ids) {
-                    $relation->whereIn('niainteractive_directory_categories.id', $ids);
-                });
+                abort(404);
             }
+
+            $ids = [$category->id];
+
+            if ($this->property('includeChildren')) {
+                $ids = array_merge($ids, $category->descendantIds());
+            }
+
+            $query->whereHas('categories', function ($relation) use ($ids) {
+                $relation->whereIn('niainteractive_directory_categories.id', $ids);
+            });
         }
 
         $this->page['entries'] = $query->orderBy('sort_name')->paginate($perPage);
