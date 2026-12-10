@@ -37,6 +37,12 @@ class Plugin extends PluginBase
                 'class'       => 'NiaInteractive\Directory\Models\Settings',
                 'order'       => 500,
                 'keywords'    => 'directory catalog',
+                /*
+                 * Without this the settings page is visible to any backend user who can
+                 * reach Settings, and these values change what the public directory
+                 * renders (page size, when entries are flagged stale).
+                 */
+                'permissions' => ['niainteractive.directory.entries'],
             ],
         ];
     }
