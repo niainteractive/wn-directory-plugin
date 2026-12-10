@@ -1,14 +1,14 @@
 name: Category
 form: $/niainteractive/directory/models/category/fields.yaml
 modelClass: NiaInteractive\Directory\Models\Category
-defaultRedirect: niainteractive/directory/categorys
+defaultRedirect: niainteractive/directory/categories
 
 create:
     title: New category
-    redirect: niainteractive/directory/categorys/update/:id
-    redirectClose: niainteractive/directory/categorys
+    redirect: niainteractive/directory/categories/update/:id
+    redirectClose: niainteractive/directory/categories
 
 update:
     title: Edit category
-    redirect: niainteractive/directory/categorys
-    redirectClose: niainteractive/directory/categorys
+    redirect: niainteractive/directory/categories
+    redirectClose: niainteractive/directory/categories

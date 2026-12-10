@@ -1,14 +1,14 @@
 name: Entry
 form: $/niainteractive/directory/models/entry/fields.yaml
 modelClass: NiaInteractive\Directory\Models\Entry
-defaultRedirect: niainteractive/directory/entrys
+defaultRedirect: niainteractive/directory/entries
 
 create:
     title: New entry
-    redirect: niainteractive/directory/entrys/update/:id
-    redirectClose: niainteractive/directory/entrys
+    redirect: niainteractive/directory/entries/update/:id
+    redirectClose: niainteractive/directory/entries
 
 update:
     title: Edit entry
-    redirect: niainteractive/directory/entrys
-    redirectClose: niainteractive/directory/entrys
+    redirect: niainteractive/directory/entries
+    redirectClose: niainteractive/directory/entries
