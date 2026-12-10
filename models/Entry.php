@@ -68,14 +68,25 @@ class Entry extends Model
             $this->sort_name = $this->name;
         }
 
-        $clash = static::where('slug', $this->slug)
+        /*
+         * Soft-deleted entries keep both their row and their unique index on `slug`, so the
+         * clash check has to look at trashed rows too. Without withTrashed() a recycled slug
+         * passes validation and then dies on save with SQLSTATE[23000] duplicate key, which
+         * the editor sees as a generic error page instead of something they can act on.
+         */
+        $clash = static::withTrashed()
+            ->where('slug', $this->slug)
             ->when($this->id, function ($query) {
                 $query->where('id', '!=', $this->id);
             })
             ->first();
 
         if ($clash) {
-            throw new ValidationException(['slug' => 'That slug is already in use.']);
+            throw new ValidationException([
+                'slug' => $clash->trashed()
+                    ? 'That slug belongs to a deleted entry. Restore it from the trash, or give this entry a different slug.'
+                    : 'That slug is already in use.',
+            ]);
         }
     }
 
