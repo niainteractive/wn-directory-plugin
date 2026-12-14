@@ -70,7 +70,22 @@ class DirectoryList extends ComponentBase
             });
         }
 
-        $this->page['entries'] = $query->orderBy('sort_name')->paginate($perPage);
+        // A page number is a view switch, not a new document. Reject anything
+        // that is not a positive integer, and any page past the last one, so
+        // ?page=99999 or ?page=abc is a 404 rather than a rendered empty list.
+        $requestedPage = request()->query('page');
+
+        if ($requestedPage !== null && !preg_match('/^[1-9][0-9]*$/', (string) $requestedPage)) {
+            abort(404);
+        }
+
+        $paginator = $query->orderBy('sort_name')->paginate($perPage);
+
+        if ($requestedPage !== null && $paginator->currentPage() > max(1, $paginator->lastPage())) {
+            abort(404);
+        }
+
+        $this->page['entries'] = $paginator;
         $this->page['pageTitle'] = !empty($this->page['category'])
             ? $this->page['category']->name
             : 'Category';
